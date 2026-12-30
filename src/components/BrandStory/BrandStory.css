@@ -1,0 +1,266 @@
+.brand-story {
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-ivory);
+  border-top: 1px solid rgba(247, 245, 240, 0.12);
+  padding-block: clamp(4rem, 8.5vw, 7.75rem);
+}
+
+.brand-story__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter-x);
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(2.25rem, 5.2vw, 5.75rem);
+}
+
+/* Left Column: Large Editorial Lifestyle Image */
+.brand-story__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #202020;
+  border: 1px solid rgba(247, 245, 240, 0.14);
+  border-radius: var(--radius-none);
+}
+
+.brand-story__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1);
+  transition: transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-story__media:hover .brand-story__image {
+  transform: scale(1.035);
+}
+
+.brand-story__media-accent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-base);
+}
+
+.brand-story__media:hover .brand-story__media-accent {
+  transform: scaleX(1);
+}
+
+/* Right Column: Brand Philosophy Typography */
+.brand-story__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 0.75rem;
+}
+
+.brand-story__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+}
+
+.brand-story__eyebrow-accent {
+  width: 24px;
+  height: 3px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.brand-story__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.1vw, 3.875rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  max-width: 14ch;
+}
+
+.brand-story__heading-accent {
+  display: inline-block;
+  position: relative;
+}
+
+.brand-story__heading-accent::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 0.085em;
+  background-color: var(--color-accent);
+}
+
+.brand-story__description {
+  margin-top: 1.85rem;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--color-ivory-muted);
+}
+
+/* CTA Button with Subtle Hover Effect */
+.brand-story__cta {
+  margin-top: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 236px;
+  height: 52px;
+  padding-inline: 1.85rem;
+  background-color: var(--color-ivory);
+  color: var(--color-black);
+  border: 1.5px solid var(--color-ivory);
+  border-radius: var(--radius-none);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.brand-story__cta-icon {
+  transition: transform var(--transition-fast);
+}
+
+.brand-story__cta:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-black);
+}
+
+.brand-story__cta:hover .brand-story__cta-icon {
+  transform: translateX(4px);
+}
+
+.brand-story__cta:active {
+  transform: translateY(1px);
+}
+
+/* Subtle Editorial Footer Line */
+.brand-story__meta {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(247, 245, 240, 0.14);
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.brand-story__meta-item {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+}
+
+.brand-story__meta-item--bright {
+  color: var(--color-ivory);
+}
+
+.brand-story__meta-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .brand-story__container {
+    gap: 2.5rem;
+  }
+
+  .brand-story__heading {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+  }
+}
+
+/* Mobile Stacked Editorial Layout */
+@media (max-width: 767px) {
+  .brand-story {
+    padding-block: 3.25rem 3.75rem;
+  }
+
+  .brand-story__container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .brand-story__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .brand-story__content {
+    padding-block: 0;
+  }
+
+  .brand-story__eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .brand-story__heading {
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+    max-width: 100%;
+  }
+
+  .brand-story__description {
+    margin-top: 1.25rem;
+  }
+
+  .brand-story__cta {
+    margin-top: 1.75rem;
+    height: 50px;
+  }
+
+  .brand-story__meta {
+    margin-top: 2.25rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .brand-story__cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-story__image,
+  .brand-story__media-accent,
+  .brand-story__cta,
+  .brand-story__cta-icon {
+    transition: none;
+  }
+
+  .brand-story__media:hover .brand-story__image {
+    transform: none;
+  }
+}

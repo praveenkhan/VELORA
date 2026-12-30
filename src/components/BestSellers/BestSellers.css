@@ -1,0 +1,117 @@
+.best-sellers {
+  width: 100%;
+  background-color: var(--color-ivory);
+  border-top: 1px solid var(--color-border);
+  padding-block: clamp(3.5rem, 6.5vw, 6.25rem);
+}
+
+.best-sellers__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter-x);
+}
+
+/* Section Header — Matches Existing VELORA Editorial Sections */
+.best-sellers__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.best-sellers__header-main {
+  max-width: 640px;
+}
+
+.best-sellers__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.best-sellers__eyebrow-accent {
+  width: 24px;
+  height: 3px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.best-sellers__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.375rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.best-sellers__subtitle {
+  margin-top: 0.85rem;
+  font-size: clamp(0.96875rem, 1.2vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.best-sellers__header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  padding-bottom: 0.25rem;
+}
+
+.best-sellers__header-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Responsive 4-Column Desktop, 2-Column Tablet, 1-Column Mobile Grid */
+.best-sellers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+@media (max-width: 1024px) {
+  .best-sellers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .best-sellers {
+    padding-block: 3rem 3.75rem;
+  }
+
+  .best-sellers__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+}
+
+@media (max-width: 559px) {
+  .best-sellers__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
